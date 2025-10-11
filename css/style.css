@@ -2,6 +2,7 @@
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 a{
     text-decoration: none;
@@ -159,7 +160,6 @@ align-items: center;
 @keyframes l3 {
   100% {text-shadow: 0 -20em 0 #000}
 }
-
 /* loading effect///////////////////////////// */
 
 
@@ -173,9 +173,51 @@ align-items: center;
 
 
 /* banner part end /////////////////////////////////// */
-/* cursor/////////////////////////////// */
-/* Custom Cursor Base */
+
+/* mouse follower with animetion///////////////////////// */
+
+/* mouse folloer with animetion//////////////////////////// */
+body {
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: auto; /* ← এখন মাউস দেখা যাবে */
+}
+
+h1, h2 {
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+/* === Cursor Circle === */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--cursor-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  transition: transform 0.35s ease, background 0.3s ease;
+  mix-blend-mode: normal;
+}
+
+/* === Hover effect === */
+.cursor.active {
+  transform: scale(var(--cursor-scale));
+  background: var(--cursor-hover-color);
+  mix-blend-mode: difference;
+}
 
 
-
-/* cursor//////////////////////////////////// */
+/* === Easy customization === */
+:root {
+  --bg-color: #8b0a0a;           /* ব্যাকগ্রাউন্ড রঙ */
+  --text-color: #1f4e00;         /* টেক্সটের রঙ */
+  --cursor-color: #00eaff;       /* কার্সরের রঙ */
+  --cursor-hover-color: #ffffff; /* হোভার করলে কার্সরের রঙ */
+  --cursor-size: 12px;           /* কার্সরের আকার */
+  --cursor-scale: 5;             /* হোভার করলে কত বড় হবে */
+  --follow-speed: 0.12;          /* ফলো করার গতি */

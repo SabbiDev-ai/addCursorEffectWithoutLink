@@ -1,5 +1,6 @@
+// akta alada js file niye code copy past kore link kore dilei hobe//
+
 // mouse follower start////////////////////
-// === Select elements ===
 const cursor = document.querySelector('.cursor');
 const headings = document.querySelectorAll('h1, h2');
 
